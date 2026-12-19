@@ -1,0 +1,6 @@
+{
+  "name": "Al Tulip | التوليب العريش",
+  "description": "الموقع التفاعلي وقائمة الطعام الرقمية لمطعم وكافيه التوليب — ميدان الساعة، برج نصار، العريش.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

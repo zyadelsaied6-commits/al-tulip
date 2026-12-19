@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg-page: #0a0d0c;
+  --bg-page-alt: #0f1412;
+  --bg-surface: #141917;
+  --bg-surface-2: #1c2320;
+  --bg-surface-hover: #252e2a;
+  --bg-glass: rgba(18, 23, 21, 0.78);
+  --bg-glass-nav: rgba(10, 13, 12, 0.76);
+  --bg-tabbar: rgba(16, 21, 19, 0.84);
+  --ink-primary: #f5f3ee;
+  --ink-secondary: #a4aba7;
+  --ink-muted: #767f7a;
+  --ink-on-accent: #f7f4ee;
+  --rule: rgba(255, 255, 255, 0.09);
+  --rule-strong: rgba(255, 255, 255, 0.16);
+  --accent-garnet: #992e42;
+  --accent-garnet-hover: #7f2436;
+  --accent-brass: #d1ae62;
+  --accent-brass-soft: rgba(209, 174, 98, 0.14);
+  --accent-green: #34c759;
+  --accent-red: #ff453a;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.34);
+  --shadow-glass: 0 18px 46px rgba(0, 0, 0, 0.56);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg-page: #f2f2f7;
+  --bg-page-alt: #ebe9e4;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eceae4;
+  --bg-surface-hover: #e1ded6;
+  --bg-glass: rgba(255, 255, 255, 0.8);
+  --bg-glass-nav: rgba(248, 247, 244, 0.82);
+  --bg-tabbar: rgba(255, 255, 255, 0.86);
+  --ink-primary: #141917;
+  --ink-secondary: #565e5a;
+  --ink-muted: #767e7a;
+  --ink-on-accent: #f7f4ee;
+  --rule: rgba(20, 25, 23, 0.09);
+  --rule-strong: rgba(20, 25, 23, 0.16);
+  --accent-garnet: #7c2434;
+  --accent-garnet-hover: #651b28;
+  --accent-brass: #a8823c;
+  --accent-brass-soft: rgba(168, 130, 60, 0.13);
+  --accent-green: #248a3d;
+  --accent-red: #d70015;
+  --shadow-card: 0 6px 24px rgba(15, 20, 18, 0.06);
+  --shadow-glass: 0 14px 36px rgba(15, 20, 18, 0.12);
+  color-scheme: light;
+}
+
+/* Completely hide the side browser scrollbar while keeping full wheel/touch scrolling */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.font-display {
+  font-family: "El Messiri", -apple-system, "IBM Plex Sans Arabic", sans-serif;
+}
+
+.font-latin-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic iOS frosted surfaces & grouped cards */
+.ios-glass {
+  background-color: var(--bg-glass);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-glass);
+}
+
+.ios-nav-glass {
+  background-color: var(--bg-glass-nav);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ios-tabbar-glass {
+  background-color: var(--bg-tabbar);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-glass);
+}
+
+.ios-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-card);
+  border-radius: 22px;
+}
+
+.ios-inset {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+
+.ios-input {
+  background-color: var(--bg-surface-2);
+  color: var(--ink-primary);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ios-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.ios-input:focus {
+  outline: none;
+  border-color: var(--accent-brass);
+  background-color: var(--bg-surface);
+}
+
+.ios-press {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, opacity 180ms ease;
+}
+
+.ios-press:active {
+  transform: scale(0.97);
+}
+
+/* Smooth ambient Ken Burns drift for luxury hero photography */
+@keyframes ken-burns-drift {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-drift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Metallic gold shimmer sweep for opening intro typography & logo */
+@keyframes gold-shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #b68d40 0%,
+    #d8b96f 32%,
+    #fff4d2 48%,
+    #d1ae62 62%,
+    #9f7b35 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 3.2s linear infinite;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  42% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-sheen-sweep {
+  animation: sheen-sweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .gold-shimmer-text,
+  .animate-sheen-sweep {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
