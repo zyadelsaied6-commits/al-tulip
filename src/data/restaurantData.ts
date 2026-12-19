@@ -7,20 +7,21 @@ import type {
   SeatingZone,
 } from '../types/restaurant';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const IMAGES = {
-  hero: '/src/assets/images/hero_tulip_interior_1797633911744.jpg',
-  mixGrill: '/src/assets/images/dish_mix_grill_1797633912907.jpg',
-  fruttiDiMare: '/src/assets/images/dish_frutti_di_mare_1797633912903.jpg',
-  breakfast: '/src/assets/images/dish_breakfast_spread_1797633913550.jpg',
-  pasta: '/src/assets/images/dish_pasta_creamy_1797633914635.jpg',
-  cafeDessert: '/src/assets/images/dish_cafe_dessert_1797633914558.jpg',
+  hero: `${BASE}assets/images/hero_tulip_interior_1797633911744.jpg`,
+  mixGrill: `${BASE}assets/images/dish_mix_grill_1797633912907.jpg`,
+  fruttiDiMare: `${BASE}assets/images/dish_frutti_di_mare_1797633912903.jpg`,
+  breakfast: `${BASE}assets/images/dish_breakfast_spread_1797633913550.jpg`,
+  pasta: `${BASE}assets/images/dish_pasta_creamy_1797633914635.jpg`,
+  cafeDessert: `${BASE}assets/images/dish_cafe_dessert_1797633914558.jpg`,
 } as const;
 
 export const BRAND_ASSETS = {
-  fullLogo: '/assets/images/al-tulip-logo.png',
-  mark: '/assets/images/al-tulip-mark.png',
+  fullLogo: `${BASE}assets/images/al-tulip-logo.png`,
+  mark: `${BASE}assets/images/al-tulip-mark.png`,
 } as const;
-
 export const RESTAURANT_INFO = {
   nameEn: 'Al Tulip',
   nameAr: 'التوليب',
